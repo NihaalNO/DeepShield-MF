@@ -184,3 +184,7 @@
   .ds-chart__row .ds-bars, .ds-chart__row small { grid-column: 1 / -1; }
   .ds-refpanel .ds-refs li { padding: 0 14px; }
 }
+
+/* privacy and terms */
+.legal { max-width: 62ch; display: grid; gap: var(--s-5); }
+.legal h2 { margin-top: var(--s-5); }

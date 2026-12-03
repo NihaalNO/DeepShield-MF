@@ -1,0 +1,70 @@
+/* the landing page's page CSS (taste-skill recipes: app-frame, card groups, screens per breakpoint) */
+  /* app-frame (sections-library.md, app-frame): the recipe's page CSS */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  #how .panel { --p-h: 336px; }
+  @media (max-width: 639px) { #how .panel { --p-h: 300px; } }
+  #results .frame, #references .frame { aspect-ratio: 5 / 4; }
+  #faq .faq--more > .faq__item:first-child { padding-top: var(--s-4); }
+  @media (min-width: 1024px) { #faq .faq > .faq__item { padding-block: var(--s-4); } #faq .faq > .faq__item:first-child { padding-top: 0; } #faq .faq--more > .faq__item:first-child { padding-top: var(--s-4); } }
+  @media (min-width: 1280px) { #results .frame, #references .frame { aspect-ratio: 8 / 9; } }
+  @media (max-width: 1279px) { #method .rows > li > p, #method .ds-wide-only { display: none; } }
+  /* screens per breakpoint (layout-v4.md section 2): the tablet stacks, the phone runs longer */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    #how { --h: 2; }
+    #references .frame { aspect-ratio: 1 / 1; }
+  }
+  @media (max-width: 639px) {
+    #results .t-lead { display: none; }
+    :is(#results, #references) .frame { aspect-ratio: 16 / 10; }
+    .hero__art .d-row:nth-child(n+2) { display: none; }
+  }
+  /* the footer name, hand-set to fit the .wrap at every width (close-word) */
+  #contact .close__word { font-size: min(13.4vw, 196px, 22svh); line-height: 1.02; padding-top: .04em; }
+  /* the kit's pause disc and focus ring on the light lit ground */
+  :is(.hero__art, .frame--lit) :is(button, a):focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  @media (max-width: 639px) { .ds-windows > span { font-size: 13px; letter-spacing: -0.02em; } .ds-open { padding: 20px 16px; } }
+
+/* below 1280 the FAQ stacks in one column: one screen on a tall tablet, two screens from 1024 to 1279 */
+@media (min-width: 640px) and (max-width: 1279px) { #faq .grid > * { grid-column: 1 / -1; } }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* two screens as two groups (the kit's .g2 rows): the intro and three questions, then the other three */
+  #faq { --h: 2; }
+  #faq > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  #faq > .wrap > * { min-height: 0; align-self: start; }
+  #faq .faq--more > .faq__item:first-child { padding-top: 0; }
+  /* the footer: the name a size smaller, so the close, the name and the links fit one 768px screen */
+  #contact .close__word { font-size: min(9vw, 22svh); }
+}
+/* 1024 to 1279: the centred words sit between the logo and the actions (1fr auto 1fr lets the actions run into them) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav--centre .nav__bar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--s-6); }
+}
+
+/* ---- short screens (a laptop, or a browser zoomed in): the page was laid out for a 900px-tall screen ---- */
+/* the two split frames and the footer name follow the screen's height as well as its width */
+@media (min-width: 1280px) {
+  #results .frame, #references .frame { aspect-ratio: auto; height: min(706px, calc(100svh - var(--padt) - var(--padb) - 2px)); min-height: 420px; }
+}
+/* on a desktop screen shorter than the content needs, a section grows to hold it instead of running into the next one */
+@media (min-width: 1024px) and (max-height: 760px), (min-width: 1280px) and (max-height: 840px) {
+  :root { --padt: 96px; --padb: 32px; }
+  main > section.section, footer.closing { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+  footer.closing > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8); }
+  #dashboard .app.fill { flex: none; height: max(420px, calc(100svh - 330px)); }
+  #faq > .wrap { grid-template-rows: auto auto; }
+}

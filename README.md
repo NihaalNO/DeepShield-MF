@@ -158,16 +158,20 @@ Starting DeepShield backend on http://127.0.0.1:5000  (health: /health, inferenc
 Without the checkpoint the backend still starts, but `/health` reports `model_loaded: false` and `/predict` returns HTTP 503 instead of guessing with untrained weights.
 </details>
 
-**4. Optional: the website with accounts** (`web/`). A static landing page (`index.html`), email sign-up and sign-in (`auth.html`) and a dashboard (`app.html`) that uploads to the same backend and keeps each user's history in Supabase.
+**4. Optional: the website with accounts** (`frontend/`, Next.js 16 with React 19 and TypeScript). A landing page (`/`), email sign-up and sign-in (`/auth/`) and a dashboard (`/dashboard/`) that uploads to the same backend and keeps each user's history in Supabase. Node 20.9 or later.
 
 1. Create a Supabase project. In its SQL editor run [`supabase/migrations/0001_accounts_and_history.sql`](supabase/migrations/0001_accounts_and_history.sql): it adds a `profiles` row per account and the `analyses` history table, both behind Row Level Security.
-2. Put the project URL and anon key in [`web/js/config.js`](web/js/config.js). In Supabase, under Authentication > URL Configuration, add the address the site runs on (for example `http://127.0.0.1:8080`) to the redirect URLs, so the confirmation and reset emails come back to it.
+2. Copy [`frontend/.env.example`](frontend/.env.example) to `frontend/.env.local` and fill in the project URL and anon key. In Supabase, under Authentication > URL Configuration, add the address the site runs on (for example `http://localhost:3000`) to the redirect URLs, so the confirmation and reset emails come back to it.
 3. To make the backend accept only signed-in users, set `REQUIRE_AUTH=1`, `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `.env` (see `.env.example`), then restart it.
-4. Serve the folder and open http://127.0.0.1:8080:
+4. Install and run it, then open http://localhost:3000:
 
 ```bash
-python -m http.server 8080 --bind 127.0.0.1 --directory web
+cd frontend
+npm install
+npm run dev
 ```
+
+`npm run build` writes a static export to `frontend/out/` that any static host can serve; the `NEXT_PUBLIC_` settings are read at build time.
 
 ---
 
