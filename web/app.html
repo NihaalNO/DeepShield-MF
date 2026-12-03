@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion class="app-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard: DeepShield-MF</title>
+<meta name="description" content="Analyse a face video or photo with DeepShield-MF and keep the verdicts in your history.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=SUSE:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<style>
+:root {
+  --p-bg: #000000; --p-surface: #0d0d0d; --p-ink: #ffffff; --p-muted: #999999;
+  --p-accent: #93f1f7; --p-accent-ink: #000000; --p-action: #93f1f7; --p-action-ink: #000000;
+  --p-inv-bg: #9ae187; --p-inv-surface: #8bcc7a; --p-inv-ink: #000000; --p-inv-muted: #24391e;
+  --p-inv-accent: #000000; --p-inv-accent-ink: #9ae187; --p-inv-action: #000000; --p-inv-action-ink: #9ae187;
+  --font-display: "SUSE", system-ui, sans-serif;
+  --font-text: "SUSE", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#analyze">Skip to content</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>DeepShield-MF</a>
+    <nav class="nav__links" aria-label="Dashboard">
+      <div class="nav__item"><a class="nav__link" href="#analyze">Analyze</a></div>
+      <div class="nav__item"><a class="nav__link" href="#history">History</a></div>
+      <div class="nav__item"><a class="nav__link" href="#research">Results</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#references">References</a></div>
+    </nav>
+    <div class="nav__actions dash-user">
+      <b data-user-email></b>
+      <button class="btn btn--secondary" type="button" data-sign-out>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="ds-note ds-note--error" data-gate hidden></div>
+
+    <section class="app-section" id="analyze" aria-labelledby="analyze-h">
+      <div class="dash-grid">
+        <div class="dash-box">
+          <div class="stack-4">
+            <h1 id="analyze-h">Analyse a video or a photo</h1>
+            <p class="muted">The model judges faces. It reads 32 face frames per segment and scores 7 windows of 8.</p>
+            <p class="health" data-health>Checking the analysis server</p>
+          </div>
+          <form data-upload novalidate>
+            <label class="drop" data-drop>
+              <input type="file" name="file" accept="video/*,image/*,.mp4,.mov,.avi,.mkv,.webm,.jpg,.jpeg,.png,.webp" data-file aria-describedby="file-hint">
+              <span class="drop__name" data-file-name>Drop a file here or choose one</span>
+              <span class="t-small muted" id="file-hint" data-file-hint>MP4, MOV, AVI, MKV or WebM, or a JPG, PNG or WebP photo</span>
+            </label>
+            <div class="btn-row" style="margin-top: var(--s-5)">
+              <button class="btn btn--primary" type="submit" data-analyze disabled>Analyse the file</button>
+            </div>
+          </form>
+          <div class="stack-4" data-progress-box hidden>
+            <p class="t-small" data-progress-text role="status"></p>
+            <div class="progress" aria-hidden="true"><i data-progress></i></div>
+          </div>
+        </div>
+
+        <div class="dash-box" data-result aria-live="polite">
+          <p class="muted" data-result-empty>The verdict shows here: fake or real, the score against the threshold, the calibrated probability and, for a video, a timeline of every segment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-section" id="history" aria-labelledby="history-h">
+      <div class="stack-4">
+        <h2 id="history-h">History</h2>
+        <p class="muted">Every analysis on this account, newest first. The videos themselves are never kept.</p>
+      </div>
+      <div class="table-wrap" style="margin-top: var(--s-6)">
+        <table class="ds-table">
+          <thead><tr><th>File</th><th>Verdict</th><th class="num">Score</th><th class="num">P(fake)</th><th class="num">Segments</th><th>When</th><th><span class="sr-only">Delete</span></th></tr></thead>
+          <tbody data-history><tr><td colspan="7" class="muted-cell">Loading your history</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="app-section" id="research" aria-labelledby="research-h">
+      <div class="stack-4">
+        <h2 id="research-h">How the served model tested</h2>
+        <p class="muted">Video-level results, each test set scored once. Celeb-DF counts as seen data after fine-tuning: 54 of its 59 test celebrities also appear in training.</p>
+      </div>
+      <div class="table-wrap" style="margin-top: var(--s-6)">
+        <table class="ds-table">
+          <thead><tr><th>Test set</th><th class="num">AUC</th><th class="num">95% CI</th><th class="num">Fake recall</th><th class="num">Specificity</th><th class="num">Original hybrid AUC</th></tr></thead>
+          <tbody>
+            <tr><td>FaceForensics++ c23 test</td><td class="num">0.874</td><td class="num">0.851 to 0.899</td><td class="num">0.845</td><td class="num">0.693</td><td class="num">0.745</td></tr>
+            <tr><td>Celeb-DF v1</td><td class="num">0.980</td><td class="num">0.949 to 0.998</td><td class="num">0.935</td><td class="num">0.842</td><td class="num">0.658</td></tr>
+            <tr><td>Celeb-DF v2</td><td class="num">0.956</td><td class="num">0.938 to 0.973</td><td class="num">0.929</td><td class="num">0.825</td><td class="num">0.609</td></tr>
+            <tr><td>DeepFakeDetection, never seen</td><td class="num">0.814</td><td class="num">0.779 to 0.847</td><td class="num">0.651</td><td class="num">0.817</td><td class="num">0.636</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="t-small muted" style="margin-top: var(--s-4)">Source: results/final/final_table.md in the repository. Threshold 0.816, chosen on validation.</p>
+    </section>
+  </div>
+</main>
+
+<template data-result-tpl>
+  <div class="verdict">
+    <p class="t-small muted" data-r-file></p>
+    <p class="verdict__label" data-r-label></p>
+    <p class="muted" data-r-line></p>
+  </div>
+  <dl class="kv">
+    <div><dt>Score</dt><dd data-r-score></dd></div>
+    <div><dt>Threshold</dt><dd data-r-thr></dd></div>
+    <div><dt>Calibrated P(fake)</dt><dd data-r-cal></dd></div>
+    <div><dt>Windows above</dt><dd data-r-win></dd></div>
+  </dl>
+  <div class="ds-note" data-r-warn hidden></div>
+  <div class="stack-4" data-r-timeline-box hidden>
+    <p class="t-small muted">Every segment's score. The outlined bar decided the verdict; the dashed line is the threshold.</p>
+    <div class="seg-timeline" data-r-timeline></div>
+    <div class="seg-axis"><span>0 s</span><span data-r-dur></span></div>
+  </div>
+  <div class="stack-4" data-r-thumbs-box hidden>
+    <p class="t-small muted">Face frames the verdict was read from</p>
+    <div class="thumbs" data-r-thumbs></div>
+  </div>
+  <div class="stack-4">
+    <button class="btn btn--secondary" type="button" data-r-explain>Show the heatmaps</button>
+    <p class="t-small muted" data-r-explain-status role="status"></p>
+    <div class="heat-grid" data-r-heat></div>
+  </div>
+</template>
+
+<script type="module" src="js/app.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>

@@ -59,6 +59,51 @@ if cors_allowed_origins:
 else:
     CORS(app)
 
+# Optional sign-in check for the web dashboard (web/app.html), which signs people in with Supabase Auth.
+# REQUIRE_AUTH=1 makes /predict and /explain answer 401 unless the request carries a valid Supabase
+# access token ("Authorization: Bearer <token>"). The token is checked by asking Supabase who it belongs
+# to (GET <SUPABASE_URL>/auth/v1/user), so no JWT secret is needed here; answers are cached for 5 minutes.
+# Off by default, so the Streamlit app keeps working without accounts.
+REQUIRE_AUTH = os.getenv("REQUIRE_AUTH", "0").strip().lower() in ("1", "true", "yes")
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
+SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY", "").strip()
+if REQUIRE_AUTH and not (SUPABASE_URL and SUPABASE_ANON_KEY):
+    raise SystemExit("REQUIRE_AUTH=1 needs SUPABASE_URL and SUPABASE_ANON_KEY")
+_token_cache = {}  # sha256(token) -> (user id, time checked)
+
+
+def supabase_user(token):
+    """The Supabase user id behind an access token, or None."""
+    import time
+    key = hashlib.sha256(token.encode()).hexdigest()
+    hit = _token_cache.get(key)
+    if hit and time.time() - hit[1] < 300:
+        return hit[0]
+    req = urllib.request.Request(f"{SUPABASE_URL}/auth/v1/user",
+                                 headers={"apikey": SUPABASE_ANON_KEY, "Authorization": f"Bearer {token}"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            user_id = json.loads(r.read().decode()).get("id")
+    except Exception:
+        user_id = None
+    if user_id:
+        if len(_token_cache) > 1024:
+            _token_cache.clear()
+        _token_cache[key] = (user_id, time.time())
+    return user_id
+
+
+def auth_error():
+    """None when the request may go on, else the 401 response."""
+    if not REQUIRE_AUTH:
+        return None
+    header = request.headers.get("Authorization", "")
+    token = header[7:].strip() if header.lower().startswith("bearer ") else ""
+    if token and supabase_user(token):
+        return None
+    return jsonify({"error": "Sign in first: this server needs a valid account token"}), 401
+
+
 # Max upload size in MB (default 100 for free-tier stability)
 max_upload_mb = max(1, get_env_int("MAX_CONTENT_LENGTH_MB", 100))
 app.config['MAX_CONTENT_LENGTH'] = max_upload_mb * 1024 * 1024
@@ -241,6 +286,9 @@ def is_image_upload(filename, mimetype):
 
 @app.route("/predict", methods=["POST"])
 def predict():
+    denied = auth_error()
+    if denied:
+        return denied
     if not MODEL_LOADED:
         return jsonify({"error": "Model weights are not loaded", "detail": MODEL_LOAD_ERROR}), 503
 
@@ -375,6 +423,9 @@ def predict():
 @app.route("/explain", methods=["POST"])
 def explain():
     """Per-frame Grad-CAM heatmaps for a recent /predict result: JSON body {"id": <explain_id>}."""
+    denied = auth_error()
+    if denied:
+        return denied
     if detector is None:
         return jsonify({"error": "Heatmaps need SERVE_MODEL=finetuned"}), 400
     key = (request.get_json(silent=True) or {}).get("id", "")
@@ -399,6 +450,7 @@ def health():
         "class_names": CLASS_NAMES,
         "max_upload_mb": max_upload_mb,
         "model_url_set": bool(MODEL_URL),
+        "require_auth": REQUIRE_AUTH,
     })
 
 

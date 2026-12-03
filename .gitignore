@@ -60,3 +60,5 @@ backend/models/*.onnx
 .taste-skill
 brag-output
 docs
+# taste-skill screenshots of the web pages
+web/shots/
