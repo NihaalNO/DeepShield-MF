@@ -34,7 +34,7 @@
     .hero__art .d-row:nth-child(n+2) { display: none; }
   }
   /* the footer name, hand-set to fit the .wrap at every width (close-word) */
-  #contact .close__word { font-size: min(13.4vw, 196px, 22svh); line-height: 1.02; padding-top: .04em; }
+  #contact .close__word { font-size: min(12.9vw, 190px, 22svh); line-height: 1.02; padding-top: .04em; }
   /* the kit's pause disc and focus ring on the light lit ground */
   :is(.hero__art, .frame--lit) :is(button, a):focus-visible { outline: 2px solid #000; outline-offset: 2px; }
   @media (max-width: 639px) { .ds-windows > span { font-size: 13px; letter-spacing: -0.02em; } .ds-open { padding: 20px 16px; } }
@@ -62,9 +62,15 @@
 }
 /* on a desktop screen shorter than the content needs, a section grows to hold it instead of running into the next one */
 @media (min-width: 1024px) and (max-height: 760px), (min-width: 1280px) and (max-height: 840px) {
-  :root { --padt: 96px; --padb: 32px; }
+  :root { --padt: 88px; --padb: 32px; }
   main > section.section, footer.closing { height: auto; min-height: calc(var(--h, 1) * 100svh); }
   footer.closing > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8); }
   #dashboard .app.fill { flex: none; height: max(420px, calc(100svh - 330px)); }
   #faq > .wrap { grid-template-rows: auto auto; }
+  #method .ds-wide-only { display: none; }
+}
+/* 1024 to 1279: the hero window is 420 to 560 wide; its sidebar goes so the history rows keep their names */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero__art .d-side { display: none; }
+  .hero__art .d-win__body { grid-template-columns: minmax(0, 1fr); }
 }

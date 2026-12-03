@@ -14,7 +14,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=SUSE:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet" />
         {CSS.map(href => <link key={href} rel="stylesheet" href={href} />)}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>

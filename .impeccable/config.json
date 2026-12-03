@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-11-17T19:19:42.046Z",
+        "reason": "Claude: the project's dealt typeface (taste-skill start.mjs --type instrument, used by streamlit_app.py); the video reuses it on purpose for brand consistency"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "brag-output/work/scenes.html"
+        ],
+        "createdAt": "2026-11-17T19:19:42.288Z",
+        "reason": "Claude: render-only video title cards at 1920x1080 (4-word hook, 1-word outro), not a web page with a fold"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-03T17:09:45.406Z",
+        "reason": "The user specified Geist and Geist Mono as the website's typography"
+      }
+    ]
+  }
+}

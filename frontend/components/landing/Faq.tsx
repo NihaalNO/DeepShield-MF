@@ -17,10 +17,10 @@ export default function Faq() {
       </div>
       <div className="grid">
         <div className="faq faq--more span-6 start-7">
-          <div className="faq__item"><h3>Why do I need an account to check a video?</h3><p>Your history is kept per account. Sign-up takes an email and a password; Supabase stores both, and the analysis server never sees the password.</p></div>
+          <div className="faq__item"><h3>Why do I need an account to check a video?</h3><p>Your history is kept per account. Supabase stores the email and the password; the analysis server never sees the password.</p></div>
           <div className="faq__item"><h3>How often is the video verdict wrong?</h3><p>On unseen DeepFakeDetection videos it flags 18% of real ones and misses 35% of fakes. Blurred or downscaled faces are judged worst.</p></div>
-          <div className="faq__item"><h3>Is the deepfake probability exact?</h3><p>It is calibrated on validation data, where the calibration error fell from 0.092 to 0.044. Treat it as an estimate, not a measurement.</p></div>
-          <div className="faq__item"><h3>Can I run the video check on my own machine?</h3><p>Yes. Clone the repository, start backend/app.py and run the frontend with npm run dev. A GPU is faster, and a CPU works too.</p></div>
+          <div className="faq__item"><h3>Is the deepfake probability exact?</h3><p>It is calibrated on validation data: calibration error fell from 0.092 to 0.044. Treat it as an estimate.</p></div>
+          <div className="faq__item"><h3>Can I run the video check on my own machine?</h3><p>Yes. Clone the repository, start backend/app.py and run the frontend with npm run dev. A CPU works; a GPU is faster.</p></div>
         </div>
       </div>
     </div>

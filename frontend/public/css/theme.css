@@ -1,13 +1,23 @@
-/* palette candy-on-black, type suse (taste-skill start.mjs; keep as printed) */
+/* palette candy-on-black (taste-skill start.mjs); type: Geist and Geist Mono, the project's own choice */
 :root {
   --p-bg: #000000; --p-surface: #0d0d0d; --p-ink: #ffffff; --p-muted: #999999;
   --p-accent: #93f1f7; --p-accent-ink: #000000; --p-action: #93f1f7; --p-action-ink: #000000;
   --p-inv-bg: #9ae187; --p-inv-surface: #8bcc7a; --p-inv-ink: #000000; --p-inv-muted: #24391e;
   --p-inv-accent: #000000; --p-inv-accent-ink: #9ae187; --p-inv-action: #000000; --p-inv-action-ink: #9ae187;
-  --font-display: "SUSE", system-ui, sans-serif;
-  --font-text: "SUSE", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.024em;
 }
+
+/* type settings */
+body { font-weight: 400; line-height: 1.55; }
+:is(p, li, dd, .hero__lead, .t-lead) { line-height: 1.55; }
+/* the drawn app windows and UI fragments keep their own line heights */
+:is(.ui, .d-win, .d-card) :is(p, li, dd) { line-height: inherit; }
+:is(h1, h2, h3, h4) { font-weight: var(--display-weight); font-kerning: normal; word-spacing: 0.015em; }
+h2 { line-height: 1.15; }
+.hero--collage h1 { font-size: clamp(40px, 2.286vw + 31.09px, 64px); line-height: 1.08; }
+:is(.btn, .link) { font-weight: 500; }

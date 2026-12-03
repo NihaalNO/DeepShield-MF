@@ -62,3 +62,7 @@ brag-output
 docs
 # taste-skill screenshots of the website
 frontend/shots/
+
+# impeccable design hook: keep the shared config, not its cache
+.impeccable/hook.cache.json
+.impeccable/config.local.json
