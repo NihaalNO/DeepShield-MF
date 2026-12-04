@@ -19,7 +19,7 @@ export default function SiteFooter() {
           <p className="footer__lede">A research model that tells real face videos from manipulated ones.</p>
         </div>
         <div className="span-2 footer__col"><h3>Product</h3><ul><li><a href="#dashboard">Dashboard</a></li><li><a href="#how">Steps</a></li></ul></div>
-        <div className="span-2 footer__col"><h3>Research</h3><ul><li><a href="#method">Method</a></li><li><a href="#results">Results</a></li><li><a href="#references">References</a></li></ul></div>
+        <div className="span-2 footer__col"><h3>Research</h3><ul><li><a href="#method">Method</a></li><li><a href="#results">Results</a></li><li><a href="#references">References</a></li><li><a href="/research/">Research results</a></li><li><a href="/about/">About the model</a></li></ul></div>
         <div className="span-2 footer__col"><h3>Account</h3><ul><li><a href="/auth/">Sign in</a></li><li><a href="/dashboard/">Your history</a></li></ul></div>
         <div className="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/NihaalNO/DeepShield-MF">GitHub</a></li><li><a href="#faq">Questions</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
       </div>

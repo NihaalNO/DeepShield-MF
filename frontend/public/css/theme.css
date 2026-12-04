@@ -1,9 +1,9 @@
-/* palette candy-on-black (taste-skill start.mjs); type: Geist and Geist Mono, the project's own choice */
+/* palette: the project's own six slate tones, #06141B #11212D #253745 #4A5C6A #9BA8AB #CCD0CF; type: Geist and Geist Mono */
 :root {
-  --p-bg: #000000; --p-surface: #0d0d0d; --p-ink: #ffffff; --p-muted: #999999;
-  --p-accent: #93f1f7; --p-accent-ink: #000000; --p-action: #93f1f7; --p-action-ink: #000000;
-  --p-inv-bg: #9ae187; --p-inv-surface: #8bcc7a; --p-inv-ink: #000000; --p-inv-muted: #24391e;
-  --p-inv-accent: #000000; --p-inv-accent-ink: #9ae187; --p-inv-action: #000000; --p-inv-action-ink: #9ae187;
+  --p-bg: #06141B; --p-surface: #11212D; --p-ink: #CCD0CF; --p-muted: #9BA8AB;
+  --p-accent: #9BA8AB; --p-accent-ink: #06141B; --p-action: #CCD0CF; --p-action-ink: #06141B;
+  --p-inv-bg: #CCD0CF; --p-inv-surface: #9BA8AB; --p-inv-ink: #06141B; --p-inv-muted: #253745;
+  --p-inv-accent: #06141B; --p-inv-accent-ink: #CCD0CF; --p-inv-action: #06141B; --p-inv-action-ink: #CCD0CF;
   --font-display: "Geist", system-ui, sans-serif;
   --font-text: "Geist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -21,3 +21,8 @@ body { font-weight: 400; line-height: 1.55; }
 h2 { line-height: 1.15; }
 .hero--collage h1 { font-size: clamp(40px, 2.286vw + 31.09px, 64px); line-height: 1.08; }
 :is(.btn, .link) { font-weight: 500; }
+
+/* the lit ground behind the product shots (system.css's sage), in the palette's own greys */
+html[data-ground="sage"] { --ground-bg: #9BA8AB; --ground-surface: #CCD0CF; --ground-ink: #06141B; --ground-muted: #253745; --ground-accent: #4A5C6A; }
+/* the UI fragments on the lit panels (the kit's charcoal) in the palette's panel tones */
+:is(.panel, .frame) .ui { --u-bg: #11212D; --u-surface: #253745; --u-ink: #CCD0CF; --u-muted: #9BA8AB; --u-accent: #CCD0CF; --u-accent-ink: #06141B; }

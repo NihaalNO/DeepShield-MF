@@ -8,7 +8,7 @@ import Script from 'next/script';
 export const metadata: Metadata = {
   title: 'DeepShield-MF: deepfake detection for face videos',
   description:
-    'Upload a video or photo and a fine-tuned ResNet50 and ViT model says whether the face in it was manipulated, with heatmaps and a segment timeline.',
+    'Upload a video and a fine-tuned ResNet50 and ViT model says whether the face in it was manipulated, with heatmaps and a segment timeline.',
   icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
   openGraph: {
     type: 'website',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   other: { 'site-kind': 'software', 'page-type': 'software' },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#000000' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#06141B' };
 
 const CSS = [
   '/assets/system.css',

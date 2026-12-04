@@ -4,7 +4,8 @@ import type { Session } from '@supabase/supabase-js';
 import AppNav from '@/components/AppNav';
 import { config, configured } from '@/lib/config';
 import { getSupabase } from '@/lib/supabase';
-import type { AnalysisRow, Health, Heatmaps, Verdict } from '@/lib/types';
+import { FineTunedResult, VitResultView } from '@/components/Verdict';
+import type { AnalysisRow, Health, Verdict, VitResult } from '@/lib/types';
 
 // The dashboard: the sign-in gate, upload to the analysis server (backend/app.py), the streamed result,
 // Grad-CAM heatmaps, and the history kept in Supabase (public.analyses, one row per analysis).
@@ -30,8 +31,15 @@ export default function Dashboard() {
   const [health, setHealth] = useState<{ ok: boolean; text: string } | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [over, setOver] = useState(false);
+  const [preview, setPreview] = useState<{ url: string; image: boolean } | null>(null);
+  useEffect(() => {
+    if (!file) { setPreview(null); return; }
+    const url = URL.createObjectURL(file);
+    setPreview({ url, image: IMAGE.test(file.name) || file.type.startsWith('image/') });
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
   const [progress, setProgress] = useState<{ text: string; frac: number } | null>(null);
-  const [result, setResult] = useState<{ name: string; r: Verdict } | null>(null);
+  const [result, setResult] = useState<{ name: string; r: Verdict | VitResult } | null>(null);
   const [error, setError] = useState('');
   const [history, setHistory] = useState<AnalysisRow[] | null>(null);
   const [historyError, setHistoryError] = useState('');
@@ -78,15 +86,18 @@ export default function Dashboard() {
   }, []);
   useEffect(() => { if (session) loadHistory(); }, [session, loadHistory]);
 
-  async function saveHistory(name: string, r: Verdict) {
+  async function saveHistory(name: string, r: Verdict | VitResult) {
     const sb = getSupabase();
     if (!sb) return;
-    const { error: e } = await sb.from('analyses').insert({
-      file_name: name.slice(0, 255), media: r.mode === 'image' ? 'image' : 'video', label: r.label,
-      score: r.score, p_calibrated: r.p_calibrated, threshold: r.threshold,
-      segments_scored: r.segments_scored ?? 1, segments_total: r.segments ? r.segments.length : 1,
-      video_seconds: r.video_seconds ?? null, other_segment_flag: Boolean(otherSegmentWarning(r)),
-    });
+    const row: Omit<AnalysisRow, 'id' | 'created_at'> = r.model_kind === 'vit'
+      ? { file_name: name.slice(0, 255), media: r.mode, label: r.fake_percentage > r.real_percentage ? 'fake' : 'real',
+          score: r.fake_percentage / 100, p_calibrated: null, threshold: 0.5, segments_scored: 1, segments_total: 1,
+          video_seconds: null, other_segment_flag: false }
+      : { file_name: name.slice(0, 255), media: r.mode === 'image' ? 'image' : 'video', label: r.label,
+          score: r.score, p_calibrated: r.p_calibrated, threshold: r.threshold,
+          segments_scored: r.segments_scored ?? 1, segments_total: r.segments ? r.segments.length : 1,
+          video_seconds: r.video_seconds ?? null, other_segment_flag: Boolean(otherSegmentWarning(r)) };
+    const { error: e } = await sb.from('analyses').insert(row);
     if (e) console.warn('History not saved:', e.message);
     loadHistory();
   }
@@ -106,7 +117,8 @@ export default function Dashboard() {
     setProgress({ text: 'Uploading', frac: 0.02 });
     const body = new FormData();
     body.append('file', file);
-    let done: Verdict | null = null, failure = '', vitStream = false;
+    let done: Verdict | null = null, failure = '', vit: VitResult | null = null;
+    const isImage = IMAGE.test(file.name) || file.type.startsWith('image/');
     try {
       const res = await fetch(`${API}/predict`, { method: 'POST', body, headers: authHeaders() });
       if (!res.ok || !res.body) {
@@ -129,7 +141,13 @@ export default function Dashboard() {
           else if (ev.stage === 'plan') setProgress({ text: `Reading ${ev.segments} segment${ev.segments === 1 ? '' : 's'} of a ${secs(ev.video_seconds)} video`, frac: 0.05 });
           else if (ev.stage === 'segment') setProgress({ text: `Segment ${ev.done} of ${ev.of} scored`, frac: 0.05 + 0.9 * ev.done / ev.of });
           else if (ev.stage === 'done') done = ev as Verdict;
-          else if ('fake_percentage' in ev) vitStream = true;
+          else if ('fake_percentage' in ev) {
+            // the ViT frame model: running counts after each sampled frame
+            const timeline: [number, number][] = [...(vit?.timeline ?? []), [ev.total_frames, ev.fake_count]];
+            vit = { model_kind: 'vit', mode: isImage ? 'image' : 'video', timeline, total_frames: ev.total_frames, fake_count: ev.fake_count,
+                    real_count: ev.real_count, fake_percentage: ev.fake_percentage, real_percentage: ev.real_percentage };
+            setProgress({ text: `${ev.total_frames} frames read`, frac: 0.5 });
+          }
         }
       }
     } catch (err) {
@@ -138,9 +156,10 @@ export default function Dashboard() {
     }
     setProgress(null);
     if (failure) { setError(failure); return; }
-    if (!done) { setError(vitStream ? 'This server runs the ViT frame model; the dashboard needs SERVE_MODEL=finetuned.' : 'The analysis ended without a result.'); return; }
-    setResult({ name: file.name, r: done });
-    await saveHistory(file.name, done);
+    const final: Verdict | VitResult | null = done ?? vit;
+    if (!final) { setError('The analysis ended without a result.'); return; }
+    setResult({ name: file.name, r: final });
+    await saveHistory(file.name, final);
   }
 
   async function signOut() {
@@ -152,7 +171,7 @@ export default function Dashboard() {
     <>
       <AppNav
         skipTo="#analyze"
-        links={[{ href: '#analyze', label: 'Analyze' }, { href: '#history', label: 'History' }, { href: '#research', label: 'Results' }, { href: '/#references', label: 'References' }]}
+        links={[{ href: '#analyze', label: 'Analyze' }, { href: '#history', label: 'History' }, { href: '/research/', label: 'Research' }, { href: '/about/', label: 'About' }]}
         actions={<><b>{session?.user.email}</b><button className="btn btn--secondary" type="button" onClick={signOut}>Sign out</button></>}
       />
       <main>
@@ -193,11 +212,22 @@ export default function Dashboard() {
                 )}
               </div>
 
-              <div className="dash-box" aria-live="polite">
-                {error ? <div className="ds-note ds-note--error">{error}</div>
-                  : result ? <Result name={result.name} r={result.r} authHeaders={authHeaders} />
-                  : <p className="muted">The verdict shows here: fake or real, the score against the threshold, the calibrated probability and, for a video, a timeline of every segment.</p>}
+              <div className="dash-box preview">
+                {preview
+                  ? (preview.image
+                    // eslint-disable-next-line @next/next/no-img-element
+                    ? <img src={preview.url} alt={`Preview of ${file?.name}`} />
+                    : <video src={preview.url} controls muted playsInline aria-label={`Preview of ${file?.name}`} />)
+                  : <div className="result__empty"><b>No media selected</b><p>Drop a file on the left to preview it here.</p></div>}
               </div>
+            </div>
+
+            <div className="analysis" aria-live="polite">
+              {error ? <div className="ds-note ds-note--error">{error}</div>
+                : result ? (result.r.model_kind === 'vit'
+                  ? <VitResultView name={result.name} r={result.r} />
+                  : <FineTunedResult name={result.name} r={result.r} authHeaders={authHeaders} />)
+                : <p className="muted">The verdict shows here: fake or real, the score against the threshold, the calibrated probability and, for a video, a timeline of every segment.</p>}
             </div>
           </section>
 
@@ -233,118 +263,8 @@ export default function Dashboard() {
             </div>
           </section>
 
-          <ResearchTable />
         </div>
       </main>
     </>
-  );
-}
-
-function Result({ name, r, authHeaders }: { name: string; r: Verdict; authHeaders: () => Record<string, string> }) {
-  const fake = r.label === 'fake';
-  const warn = otherSegmentWarning(r);
-  const [heat, setHeat] = useState<Heatmaps | null>(null);
-  const [heatStatus, setHeatStatus] = useState('');
-  const [heatBusy, setHeatBusy] = useState(false);
-
-  async function explain() {
-    setHeatBusy(true);
-    setHeatStatus('Computing the heatmaps, about 10 seconds');
-    try {
-      const res = await fetch(`${API}/explain`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: JSON.stringify({ id: r.explain_id }) });
-      const j = await res.json();
-      if (!res.ok) throw new Error(j.error || `The server answered ${res.status}`);
-      setHeat(j as Heatmaps);
-      setHeatStatus(`Warm areas pushed the model toward "${j.verdict}". Maps for "fake" verdicts are weaker evidence than for "real" ones.`);
-    } catch (err) {
-      setHeatStatus(err instanceof Error ? err.message : String(err));
-      setHeatBusy(false);
-    }
-  }
-
-  return (
-    <>
-      <div className={`verdict ${fake ? 'verdict--fake' : 'verdict--real'}`}>
-        <p className="t-small muted">{name}</p>
-        <p className="verdict__label">{fake ? 'Likely fake' : 'Likely real'}</p>
-        <p className="muted">
-          {r.mode === 'image'
-            ? 'A photo: one face, scored as one frame repeated.'
-            : `${r.segments_scored} of ${r.segments?.length} segments had a face; the verdict reads the segment at ${secs(r.segment_seconds?.[0])} to ${secs(r.segment_seconds?.[1])}.`}
-        </p>
-      </div>
-      <dl className="kv">
-        <div><dt>Score</dt><dd>{fmt(r.score)}</dd></div>
-        <div><dt>Threshold</dt><dd>{fmt(r.threshold)}</dd></div>
-        <div><dt>Calibrated P(fake)</dt><dd>{r.p_calibrated == null ? '–' : `${Math.round(r.p_calibrated * 100)}%`}</dd></div>
-        <div><dt>Windows above</dt><dd>{r.windows_fake} of {r.window_probs.length}</dd></div>
-      </dl>
-      {warn && <div className="ds-note">{warn}</div>}
-
-      {r.mode === 'video' && r.segments && r.segments.length > 1 && (
-        <div className="stack-4">
-          <p className="t-small muted">Every segment&rsquo;s score. The outlined bar decided the verdict; the dashed line is the threshold.</p>
-          <div className="seg-timeline">
-            {r.segments.map((s, k) => (
-              <i key={k}
-                className={[!s || s.score == null ? 'is-none' : s.score >= r.threshold ? 'is-fake' : '', k === r.decider ? 'is-decider' : ''].join(' ').trim()}
-                style={s && s.score != null ? ({ '--v': `${Math.round(s.score * 100)}%` } as React.CSSProperties) : undefined}
-                title={!s || s.score == null ? `${secs(s?.start_s)}: no face` : `${secs(s.start_s)} to ${secs(s.end_s)}: ${fmt(s.score)}`} />
-            ))}
-            <span className="seg-timeline__thr" style={{ bottom: `${r.threshold * 100}%` }} />
-          </div>
-          <div className="seg-axis"><span>0 s</span><span>{secs(r.video_seconds)}</span></div>
-        </div>
-      )}
-
-      {r.thumbs && r.thumbs.length > 0 && (
-        <div className="stack-4">
-          <p className="t-small muted">Face frames the verdict was read from</p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="thumbs">{r.thumbs.map((src, j) => <img key={j} src={src} alt={`Face frame ${j + 1}`} />)}</div>
-        </div>
-      )}
-
-      <div className="stack-4">
-        {!heat && <button className="btn btn--secondary" type="button" onClick={explain} disabled={heatBusy}>Show the heatmaps</button>}
-        <p className="t-small muted" role="status">{heatStatus}</p>
-        {heat && (
-          <div className="heat-grid">
-            {heat.frames.map((f, k) => (
-              <figure key={k}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={f.overlay} alt={`Heatmap over face frame ${k + 1}`} />
-                <figcaption>Frame {k + 1} · {fmt(f.heat_mean, 2)}</figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-      </div>
-    </>
-  );
-}
-
-const RESEARCH = [
-  ['FaceForensics++ c23 test', '0.874', '0.851 to 0.899', '0.845', '0.693', '0.745'],
-  ['Celeb-DF v1', '0.980', '0.949 to 0.998', '0.935', '0.842', '0.658'],
-  ['Celeb-DF v2', '0.956', '0.938 to 0.973', '0.929', '0.825', '0.609'],
-  ['DeepFakeDetection, never seen', '0.814', '0.779 to 0.847', '0.651', '0.817', '0.636'],
-];
-
-function ResearchTable() {
-  return (
-    <section className="app-section" id="research" aria-labelledby="research-h">
-      <div className="stack-4">
-        <h2 id="research-h">How the served model tested</h2>
-        <p className="muted">Video-level results, each test set scored once. Celeb-DF counts as seen data after fine-tuning: 54 of its 59 test celebrities also appear in training.</p>
-      </div>
-      <div className="table-wrap" style={{ marginTop: 'var(--s-6)' }}>
-        <table className="ds-table">
-          <thead><tr><th>Test set</th><th className="num">AUC</th><th className="num">95% CI</th><th className="num">Fake recall</th><th className="num">Specificity</th><th className="num">Original hybrid AUC</th></tr></thead>
-          <tbody>{RESEARCH.map(([set, ...v]) => <tr key={set}><td>{set}</td>{v.map((x, i) => <td key={i} className="num">{x}</td>)}</tr>)}</tbody>
-        </table>
-      </div>
-      <p className="t-small muted" style={{ marginTop: 'var(--s-4)' }}>Source: results/final/final_table.md in the repository. Threshold 0.816, chosen on validation.</p>
-    </section>
   );
 }

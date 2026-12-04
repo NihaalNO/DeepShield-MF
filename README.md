@@ -173,6 +173,8 @@ npm run dev
 
 `npm run build` writes a static export to `frontend/out/` that any static host can serve; the `NEXT_PUBLIC_` settings are read at build time.
 
+The site also has a research page (`/research/`) and a model page (`/about/`). The research numbers come from `frontend/data/research.json`; after a new evaluation, refresh it from `results/` with `python scripts/export_web_research.py`.
+
 ---
 
 ## 🗂️ Project structure

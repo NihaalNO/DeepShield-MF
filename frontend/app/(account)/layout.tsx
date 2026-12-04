@@ -3,7 +3,7 @@ import Script from 'next/script';
 
 // Sign-in, the dashboard and the legal pages: the same kit tokens, palette and type as the landing page,
 // laid out as ordinary app pages (css/product.css, .app-page).
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#000000' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#06141B' };
 
 const CSS = ['/assets/system.css', '/assets/motion/motion.css', '/css/theme.css', '/css/product.css'];
 

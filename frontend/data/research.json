@@ -1,0 +1,352 @@
+{
+ "source": "results/ (exported by scripts/export_web_research.py)",
+ "datasets": [
+  "FF++ c23 test",
+  "Celeb-DF v1",
+  "Celeb-DF v2",
+  "DFD (unseen)"
+ ],
+ "methods": [
+  "Deepfakes",
+  "Face2Face",
+  "FaceShifter",
+  "FaceSwap",
+  "NeuralTextures"
+ ],
+ "final": [
+  {
+   "dataset": "ffpp_test",
+   "datasetLabel": "FF++ c23 test",
+   "model": "final_cdf",
+   "modelLabel": "Fine-tuned, FF++ + Celeb-DF (served)",
+   "seeds": 1,
+   "auc": 0.8738,
+   "aucStd": 0,
+   "balancedAcc": 0.7692,
+   "fakeRecall": 0.8455,
+   "specificity": 0.6929,
+   "aucCi": [
+    0.851,
+    0.8989
+   ],
+   "perMethod": {
+    "Deepfakes": 0.9517,
+    "Face2Face": 0.8939,
+    "FaceShifter": 0.8607,
+    "FaceSwap": 0.8777,
+    "NeuralTextures": 0.7851
+   }
+  },
+  {
+   "dataset": "ffpp_test",
+   "datasetLabel": "FF++ c23 test",
+   "model": "final",
+   "modelLabel": "Fine-tuned, FF++ only",
+   "seeds": 1,
+   "auc": 0.853,
+   "aucStd": 0,
+   "balancedAcc": 0.7948,
+   "fakeRecall": 0.7825,
+   "specificity": 0.8071,
+   "aucCi": [
+    0.8232,
+    0.8857
+   ],
+   "perMethod": {
+    "Deepfakes": 0.9289,
+    "Face2Face": 0.88,
+    "FaceShifter": 0.8594,
+    "FaceSwap": 0.8471,
+    "NeuralTextures": 0.7496
+   }
+  },
+  {
+   "dataset": "ffpp_test",
+   "datasetLabel": "FF++ c23 test",
+   "model": "C",
+   "modelLabel": "C: ResNet50+ViT, frozen",
+   "seeds": 3,
+   "auc": 0.7522,
+   "aucStd": 0.0041,
+   "balancedAcc": 0.6717,
+   "fakeRecall": 0.7291,
+   "specificity": 0.6143,
+   "perMethod": {
+    "Deepfakes": 0.8123,
+    "Face2Face": 0.7474,
+    "FaceShifter": 0.7712,
+    "FaceSwap": 0.7129,
+    "NeuralTextures": 0.7172
+   }
+  },
+  {
+   "dataset": "ffpp_test",
+   "datasetLabel": "FF++ c23 test",
+   "model": "F",
+   "modelLabel": "F: full hybrid, frozen",
+   "seeds": 3,
+   "auc": 0.7451,
+   "aucStd": 0.0086,
+   "balancedAcc": 0.6758,
+   "fakeRecall": 0.7325,
+   "specificity": 0.619,
+   "perMethod": {
+    "Deepfakes": 0.8113,
+    "Face2Face": 0.7446,
+    "FaceShifter": 0.7582,
+    "FaceSwap": 0.7019,
+    "NeuralTextures": 0.7095
+   }
+  },
+  {
+   "dataset": "celebdf_v1",
+   "datasetLabel": "Celeb-DF v1",
+   "model": "final_cdf",
+   "modelLabel": "Fine-tuned, FF++ + Celeb-DF (served)",
+   "seeds": 1,
+   "auc": 0.9796,
+   "aucStd": 0,
+   "balancedAcc": 0.8888,
+   "fakeRecall": 0.9355,
+   "specificity": 0.8421,
+   "aucCi": [
+    0.9485,
+    0.9979
+   ]
+  },
+  {
+   "dataset": "celebdf_v1",
+   "datasetLabel": "Celeb-DF v1",
+   "model": "final",
+   "modelLabel": "Fine-tuned, FF++ only",
+   "seeds": 1,
+   "auc": 0.837,
+   "aucStd": 0,
+   "balancedAcc": 0.7411,
+   "fakeRecall": 0.9032,
+   "specificity": 0.5789,
+   "aucCi": [
+    0.7403,
+    0.9217
+   ]
+  },
+  {
+   "dataset": "celebdf_v1",
+   "datasetLabel": "Celeb-DF v1",
+   "model": "C",
+   "modelLabel": "C: ResNet50+ViT, frozen",
+   "seeds": 3,
+   "auc": 0.7043,
+   "aucStd": 0.027,
+   "balancedAcc": 0.5716,
+   "fakeRecall": 0.9677,
+   "specificity": 0.1754
+  },
+  {
+   "dataset": "celebdf_v1",
+   "datasetLabel": "Celeb-DF v1",
+   "model": "F",
+   "modelLabel": "F: full hybrid, frozen",
+   "seeds": 3,
+   "auc": 0.6583,
+   "aucStd": 0.0066,
+   "balancedAcc": 0.5316,
+   "fakeRecall": 0.914,
+   "specificity": 0.1491
+  },
+  {
+   "dataset": "celebdf_v2",
+   "datasetLabel": "Celeb-DF v2",
+   "model": "final_cdf",
+   "modelLabel": "Fine-tuned, FF++ + Celeb-DF (served)",
+   "seeds": 1,
+   "auc": 0.9563,
+   "aucStd": 0,
+   "balancedAcc": 0.877,
+   "fakeRecall": 0.9292,
+   "specificity": 0.8249,
+   "aucCi": [
+    0.9376,
+    0.9725
+   ]
+  },
+  {
+   "dataset": "celebdf_v2",
+   "datasetLabel": "Celeb-DF v2",
+   "model": "final",
+   "modelLabel": "Fine-tuned, FF++ only",
+   "seeds": 1,
+   "auc": 0.7811,
+   "aucStd": 0,
+   "balancedAcc": 0.7178,
+   "fakeRecall": 0.882,
+   "specificity": 0.5537,
+   "aucCi": [
+    0.7381,
+    0.8206
+   ]
+  },
+  {
+   "dataset": "celebdf_v2",
+   "datasetLabel": "Celeb-DF v2",
+   "model": "C",
+   "modelLabel": "C: ResNet50+ViT, frozen",
+   "seeds": 3,
+   "auc": 0.6269,
+   "aucStd": 0.0129,
+   "balancedAcc": 0.578,
+   "fakeRecall": 0.881,
+   "specificity": 0.275
+  },
+  {
+   "dataset": "celebdf_v2",
+   "datasetLabel": "Celeb-DF v2",
+   "model": "F",
+   "modelLabel": "F: full hybrid, frozen",
+   "seeds": 3,
+   "auc": 0.6086,
+   "aucStd": 0.0147,
+   "balancedAcc": 0.5653,
+   "fakeRecall": 0.8614,
+   "specificity": 0.2693
+  },
+  {
+   "dataset": "dfd",
+   "datasetLabel": "DFD (unseen)",
+   "model": "final_cdf",
+   "modelLabel": "Fine-tuned, FF++ + Celeb-DF (served)",
+   "seeds": 1,
+   "auc": 0.814,
+   "aucStd": 0,
+   "balancedAcc": 0.7341,
+   "fakeRecall": 0.651,
+   "specificity": 0.8172,
+   "aucCi": [
+    0.7791,
+    0.8465
+   ]
+  },
+  {
+   "dataset": "dfd",
+   "datasetLabel": "DFD (unseen)",
+   "model": "final",
+   "modelLabel": "Fine-tuned, FF++ only",
+   "seeds": 1,
+   "auc": 0.7589,
+   "aucStd": 0,
+   "balancedAcc": 0.6953,
+   "fakeRecall": 0.5929,
+   "specificity": 0.7978,
+   "aucCi": [
+    0.7294,
+    0.7859
+   ]
+  },
+  {
+   "dataset": "dfd",
+   "datasetLabel": "DFD (unseen)",
+   "model": "C",
+   "modelLabel": "C: ResNet50+ViT, frozen",
+   "seeds": 3,
+   "auc": 0.6481,
+   "aucStd": 0.0035,
+   "balancedAcc": 0.5865,
+   "fakeRecall": 0.7806,
+   "specificity": 0.3924
+  },
+  {
+   "dataset": "dfd",
+   "datasetLabel": "DFD (unseen)",
+   "model": "F",
+   "modelLabel": "F: full hybrid, frozen",
+   "seeds": 3,
+   "auc": 0.6357,
+   "aucStd": 0.0212,
+   "balancedAcc": 0.5845,
+   "fakeRecall": 0.7977,
+   "specificity": 0.3712
+  }
+ ],
+ "ablation": [
+  {
+   "run": "A",
+   "label": "A \u00b7 ResNet50",
+   "auc": 0.6884,
+   "aucStd": 0.0011,
+   "trainableParams": 533250
+  },
+  {
+   "run": "B",
+   "label": "B \u00b7 ViT",
+   "auc": 0.7384,
+   "aucStd": 0.0009,
+   "trainableParams": 200450
+  },
+  {
+   "run": "C",
+   "label": "C \u00b7 ResNet50+ViT",
+   "auc": 0.7543,
+   "aucStd": 0.0025,
+   "trainableParams": 732930
+  },
+  {
+   "run": "D",
+   "label": "D \u00b7 ResNet50+BiLSTM",
+   "auc": 0.6867,
+   "aucStd": 0.0044,
+   "trainableParams": 3547650
+  },
+  {
+   "run": "E",
+   "label": "E \u00b7 ResNet50+ViT+BiLSTM",
+   "auc": 0.7497,
+   "aucStd": 0.0027,
+   "trainableParams": 4728834
+  },
+  {
+   "run": "F",
+   "label": "F \u00b7 full hybrid (+FFT)",
+   "auc": 0.745,
+   "aucStd": 0.0045,
+   "trainableParams": 4957426
+  }
+ ],
+ "robustness": [
+  {
+   "condition": "clean",
+   "label": "Clean",
+   "frozenC": 0.7543,
+   "fineTuned": 0.8674
+  },
+  {
+   "condition": "jpeg_40",
+   "label": "JPEG q40",
+   "frozenC": 0.7143,
+   "fineTuned": 0.8304
+  },
+  {
+   "condition": "blur_1",
+   "label": "Blur",
+   "frozenC": 0.6736,
+   "fineTuned": 0.8123
+  },
+  {
+   "condition": "downscale_2",
+   "label": "Downscale \u00d72",
+   "frozenC": 0.6767,
+   "fineTuned": 0.8098
+  },
+  {
+   "condition": "noise_10",
+   "label": "Noise",
+   "frozenC": 0.6842,
+   "fineTuned": 0.8375
+  },
+  {
+   "condition": "brightness_0.6",
+   "label": "Dim \u00d70.6",
+   "frozenC": 0.7495,
+   "fineTuned": 0.8523
+  }
+ ]
+}

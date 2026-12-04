@@ -36,7 +36,7 @@
   /* the footer name, hand-set to fit the .wrap at every width (close-word) */
   #contact .close__word { font-size: min(12.9vw, 190px, 22svh); line-height: 1.02; padding-top: .04em; }
   /* the kit's pause disc and focus ring on the light lit ground */
-  :is(.hero__art, .frame--lit) :is(button, a):focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  :is(.hero__art, .frame--lit) :is(button, a):focus-visible { outline: 2px solid #06141B; outline-offset: 2px; }
   @media (max-width: 639px) { .ds-windows > span { font-size: 13px; letter-spacing: -0.02em; } .ds-open { padding: 20px 16px; } }
 
 /* below 1280 the FAQ stacks in one column: one screen on a tall tablet, two screens from 1024 to 1279 */

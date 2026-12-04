@@ -11,6 +11,10 @@ export interface Segment {
 
 export interface Verdict {
   stage: 'done';
+  model_kind?: 'finetuned';
+  rule?: 'middle' | 'mean' | 'max';
+  middle?: number;
+  face_rate?: number;
   mode: 'video' | 'image';
   label: 'fake' | 'real';
   score: number;
@@ -56,4 +60,16 @@ export interface Health {
   device: string;
   threshold: number | null;
   require_auth?: boolean;
+}
+
+/** The ViT frame model's stream (SERVE_MODEL=vit): running counts, one event per sampled frame. */
+export interface VitResult {
+  model_kind: 'vit';
+  mode: 'video' | 'image';
+  total_frames: number;
+  fake_count: number;
+  real_count: number;
+  fake_percentage: number;
+  real_percentage: number;
+  timeline: [number, number][];
 }

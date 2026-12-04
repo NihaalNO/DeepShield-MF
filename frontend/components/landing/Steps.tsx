@@ -8,7 +8,7 @@ export default function Steps() {
       <div className="grid">
         <article className="card card--row card--open span-4">
           <span className="step-num">1</span>
-          <h3>Upload a video or a photo</h3>
+          <h3>Upload a video</h3>
           <p>MP4, MOV, AVI or WebM up to 100 MB, or a still with one face.</p>
           <div className="panel">
             <div className="stage stage--fade-b"><div className="at-rise fit" style={{'--fit-max': '340px', '--ax': 'max(24px, 50% - 170px)', '--ay': '40px'} as React.CSSProperties} data-ui-loop>
